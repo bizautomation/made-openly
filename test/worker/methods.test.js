@@ -27,7 +27,7 @@ describe("GET /music/methods, the second page of the model review", () => {
     expect(cut(b)).toContain("They are not benchmarks");
   });
 
-  it("has eight numbered methods, each with a way back to the top", async () => {
+  it("has nine numbered methods, each with a way back to the top", async () => {
     const html = await (await call("/music/methods")).text();
     const titles = [...html.matchAll(/<h2>(\d)\. ([^<]+)<\/h2>/g)].map((m) => `${m[1]} ${m[2]}`);
     expect(titles).toEqual([
@@ -39,13 +39,14 @@ describe("GET /music/methods, the second page of the model review", () => {
       "6 Teeth correction, calibrated for each clip",
       "7 A continuous shot from loose endings",
       "8 Word order is action order",
+      "9 How high do they sing? Reading the range of an AI voice",
     ]);
-    for (const id of ["crop", "green", "strip", "measure", "score", "teeth", "loose", "wording"]) {
+    for (const id of ["crop", "green", "strip", "measure", "score", "teeth", "loose", "wording", "range"]) {
       expect(html).toContain(`<section id="${id}">`);
       expect(html).toContain(`<a href="#${id}">`);
     }
-    expect(html.match(/<p class="top"><a href="#top">Back to top<\/a><\/p>/g)).toHaveLength(8);
-    expect(html).not.toMatch(/8\.\d /);
+    expect(html.match(/<p class="top"><a href="#top">Back to top<\/a><\/p>/g)).toHaveLength(9);
+    expect(html).not.toMatch(/9\.\d /);
   });
 
   it("has four pictures with alt text and sizes, each opening at full size", async () => {
@@ -68,5 +69,20 @@ describe("GET /music/methods, the second page of the model review", () => {
     const res = await call("/music/methods/", { redirect: "manual" });
     expect(res.status).toBe(301);
     expect(res.headers.get("Location")).toBe("https://madeopenly.com/music/methods");
+  });
+});
+
+describe("GET /music/methods, the vocal range reading (section 9)", () => {
+  it("names the song, the tool and the hold rule, and shows both singers in a table", async () => {
+    const html = await (await call("/music/methods")).text();
+    const sec = html.slice(html.indexOf('<section id="range">'), html.indexOf("</section>", html.indexOf('<section id="range">')));
+    expect(sec).toContain("<i>Who Will Hold Them</i>");
+    expect(sec).toContain("pYIN in librosa");
+    expect(sec).toContain("at least 0.2 seconds");
+    expect(sec).toContain('<th scope="row">Mila Aydemir</th><td>G3 (196 Hz), “fall?” at 0:27</td><td>F5 (698 Hz), “through” at 4:05</td>');
+    expect(sec).toContain('<th scope="row">Ayaz Emreev</th><td>A♯2 (117 Hz), “He” at 5:22</td>');
+    expect(sec).toContain("mezzo-soprano");
+    expect(sec).toContain("baritone");
+    expect(sec).not.toContain("[tool]");
   });
 });

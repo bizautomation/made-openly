@@ -2,7 +2,7 @@
 // Human" music video. The second page of the model review; /music/models is
 // the first. The pictures come from the music Worker under /art/tricks/.
 import { METHODS } from "./share.js";
-import { DISCLAIMER, TOP, fig, list, reviewPage, tabs, toc } from "./models.js";
+import { DISCLAIMER, TOP, fig, list, reviewPage, table, tabs, toc } from "./models.js";
 
 const TOC = toc([
   ["#crop", "Crop, change, paste back"],
@@ -13,6 +13,7 @@ const TOC = toc([
   ["#teeth", "Teeth correction, calibrated for each clip"],
   ["#loose", "A continuous shot from loose endings"],
   ["#wording", "Word order is action order"],
+  ["#range", "How high do they sing?"],
 ]);
 
 const BODY = `
@@ -20,7 +21,7 @@ const BODY = `
   <div class="wrap">
     <p class="crumb"><a href="/music">Music</a> <span aria-hidden="true">/</span> <a href="/music/models">Model review</a> <span aria-hidden="true">/</span> Methods</p>
     <h1>Methods that worked</h1>
-    <p class="soft">Eight working methods found while making the music video <a href="/music">Sing Like a Human</a>. They are methods, not models. Each one was used in the film. Where a point rests on observation only, the text says so.</p>
+    <p class="soft">Eight working methods found while making the music video <a href="/music">Sing Like a Human</a>, and a ninth from the band's next song. They are methods, not models. Each of the first eight was used in the film. Where a point rests on observation only, the text says so.</p>
     ${tabs("/music/methods")}
     ${DISCLAIMER}
     <p class="small soft">Likeness scores are ArcFace scores against the character's face masters; a pass is 0.55 or higher. Prices are in OpenArt credits, or in US dollars as listed or billed by fal. Last checked on 24 November 2026.</p>
@@ -169,6 +170,28 @@ ${TOC.row}
       "Describe the actual motion (bounces, sways, stamps in puddles). “Dances slowly” freezes the pose.",
       "Do not name parts of the face in a video prompt. The model acts on what is named.",
       "The start and end frames should carry the same expression, or the model moves the brows to travel from one to the other.",
+    ])}
+    ${TOP}
+  </div>
+</section>
+
+<section id="range">
+  <div class="wrap">
+    <h2>9. How high do they sing? Reading the range of an AI voice</h2>
+    <p>The vocal track of the band's next song, <i>Who Will Hold Them</i>, was separated from the mix with Demucs and run through a pitch tracker (pYIN in librosa, one reading every 10 ms). Only notes held for at least 0.2 seconds were kept, so slides and breaths do not count as notes. The times are those of the released song.</p>
+    ${table(
+      ["Singer", "Lowest", "Highest", "Mostly sings"],
+      [
+        ["Mila Aydemir", "G3 (196 Hz), “fall?” at 0:27", "F5 (698 Hz), “through” at 4:05", "C4 to D♯5"],
+        ["Ayaz Emreev", "A♯2 (117 Hz), “He” at 5:22", "about G4 (about 400 Hz), “sky” at 4:01", "C3 to D♯4"],
+      ],
+    )}
+    ${list([
+      "Mila also reaches F5 at the top of the climb on “deep” and on the long “ohhhh”.",
+      "Ayaz's G4 is short, about 0.2 seconds, and a little sharp. His next highest notes are F4 on “No” and D♯4 on the long “you”.",
+      "<b>By range, Mila sits as a mezzo-soprano and Ayaz as a baritone.</b> Neither top note is extreme for those voice types. What stands out is the span: each of them covers almost two octaves in one song, where most pop songs ask a singer for an octave to an octave and a half. A human singer covering this song would feel Mila's high climb most.",
+      "The separated track still holds the choir and some violin, and rap without a held note is not counted. Where two voices overlap, the note was given to the singer of the line.",
+      "Why this is shown: these voices are made with AI. Reading them the way one would read a human singer is one way of checking whether they sing like one.",
     ])}
     ${TOP}
   </div>

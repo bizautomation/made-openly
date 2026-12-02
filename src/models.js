@@ -7,7 +7,7 @@ const R = '<span class="st st-yes">Recommended</span>';
 const M = '<span class="st st-mix">Mixed results</span>';
 const N = '<span class="st st-no">Not recommended</span>';
 
-const table = (head, rows) =>
+export const table = (head, rows) =>
   `<div class="scroll"><table><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows
     .map((r) => `<tr>${r.map((c, i) => (i === 0 ? `<th scope="row">${c}</th>` : `<td>${c}</td>`)).join("")}</tr>`)
     .join("")}</tbody></table></div>`;
@@ -356,7 +356,7 @@ ${TOC.row}
   <div class="wrap">
     <h2>8. Methods that worked</h2>
     <p>The working methods found during the project now have a page of their own, with pictures: cropping and pasting back, green paint, one run for several faces, what the likeness score does not see, and more.</p>
-    <p><a class="more" href="/music/methods">Read the eight methods</a> <span aria-hidden="true">→</span></p>
+    <p><a class="more" href="/music/methods">Read the nine methods</a> <span aria-hidden="true">→</span></p>
     ${TOP}
   </div>
 </section>
