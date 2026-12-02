@@ -73,10 +73,10 @@ describe("GET /music/methods, the second page of the model review", () => {
 });
 
 describe("GET /music/methods, the vocal range reading (section 9)", () => {
-  it("names the song, the tool and the hold rule, and shows both singers in a table", async () => {
+  it("names the tool and the hold rule, and shows both singers in a table", async () => {
     const html = await (await call("/music/methods")).text();
     const sec = html.slice(html.indexOf('<section id="range">'), html.indexOf("</section>", html.indexOf('<section id="range">')));
-    expect(sec).toContain("<i>Who Will Hold Them</i>");
+    expect(html).not.toContain("Who Will Hold Them");
     expect(sec).toContain("pYIN in librosa");
     expect(sec).toContain("at least 0.2 seconds");
     expect(sec).toContain('<th scope="row">Mila Aydemir</th><td>G3 (196 Hz), “fall?” at 0:27</td><td>F5 (698 Hz), “through” at 4:05</td>');

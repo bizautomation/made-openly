@@ -178,7 +178,7 @@ ${TOC.row}
 <section id="range">
   <div class="wrap">
     <h2>9. How high do they sing? Reading the range of an AI voice</h2>
-    <p>The vocal track of the band's next song, <i>Who Will Hold Them</i>, was separated from the mix with Demucs and run through a pitch tracker (pYIN in librosa, one reading every 10 ms). Only notes held for at least 0.2 seconds were kept, so slides and breaths do not count as notes. The times are those of the released song.</p>
+    <p>The vocal track of the band's next song was separated from the mix with Demucs and run through a pitch tracker (pYIN in librosa, one reading every 10 ms). Only notes held for at least 0.2 seconds were kept, so slides and breaths do not count as notes. The times are those of the finished song.</p>
     ${table(
       ["Singer", "Lowest", "Highest", "Mostly sings"],
       [
@@ -189,7 +189,7 @@ ${TOC.row}
     ${list([
       "Mila also reaches F5 at the top of the climb on “deep” and on the long “ohhhh”.",
       "Ayaz's G4 is short, about 0.2 seconds, and a little sharp. His next highest notes are F4 on “No” and D♯4 on the long “you”.",
-      "<b>By range, Mila sits as a mezzo-soprano and Ayaz as a baritone.</b> Neither top note is extreme for those voice types. What stands out is the span: each of them covers almost two octaves in one song, where most pop songs ask a singer for an octave to an octave and a half. A human singer covering this song would feel Mila's high climb most.",
+      "<b>By range, Mila sits as a mezzo-soprano and Ayaz as a baritone.</b> Neither top note is extreme for those voice types. What stands out is the span: each of them covers almost two octaves in one song. A human singer covering this song would feel Mila's high climb most.",
       "The separated track still holds the choir and some violin, and rap without a held note is not counted. Where two voices overlap, the note was given to the singer of the line.",
       "Why this is shown: these voices are made with AI. Reading them the way one would read a human singer is one way of checking whether they sing like one.",
     ])}
