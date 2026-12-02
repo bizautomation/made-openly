@@ -47,7 +47,7 @@ export const METHODS = {
   url: `${ORIGIN}/music/methods`,
   title: "Methods that worked: face edits, checks and prompts from one AI music video | Made Openly",
   description:
-    "Eight working methods from one AI music video: crop and paste back, green paint, one run for several faces, what a likeness score misses, teeth correction and prompt order. One project's findings; not benchmarks.",
+    "Nine working methods from AI music videos: crop and paste back, green paint, one run for several faces, what a likeness score misses, teeth correction, prompt order and reading the range of an AI voice. One project's findings; not benchmarks.",
 };
 
 export const PRIVACY = {

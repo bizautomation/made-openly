@@ -50,7 +50,7 @@ describe("GET /music/models, the model fit review", () => {
   it("points to the methods page, which has its own address", async () => {
     const html = await (await call("/music/models")).text();
     const text = html.slice(html.indexOf('<section id="methods">'), html.indexOf('<section id="billing">'));
-    expect(text).toContain('<a class="more" href="/music/methods">Read the eight methods</a>');
+    expect(text).toContain('<a class="more" href="/music/methods">Read the nine methods</a>');
     expect(text).not.toContain("<img");
     // One picture on this page: the light flood take under LTX 2.3.
     const imgs = html.slice(html.indexOf("<main"), html.indexOf("</main>")).match(/<img [^>]*>/g);
