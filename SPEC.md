@@ -484,7 +484,7 @@ One page, mobile-first, one column on phones. The site header (see Style) stays 
 5. **Counter.** Section 10.
 6. **FAQ.** Section 11.1.
 7. **Contact.** Name, email, message, Turnstile. Stored in `messages` and forwarded to the owner's inbox.
-8. **Footer.** The same on every page (layout in Style): the line "No cookies. We count places, never visitors.", the site's own badge with the Crayon Raven logo beside it (linked to crayonraven.com), links in three groups (Badge, Explore, About; About ends with GitHub and Crayon Raven) and © Biz-Automation Co., Ltd. The full privacy note (section 11.2) lives at `/privacy` (owner, 8 Nov 2026).
+8. **Footer.** The same on every page (layout in Style): the line "No cookies. We count places, never visitors.", the site's own badge with the Crayon Raven logo beside it (linked to crayonraven.com) and the Claude AI Directory badge (linked to the launch page; a copy served from this site at `/claudeai-directory-badge.svg`, so visitors' browsers never call the directory; owner, 8 Dec 2026), links in three groups (Badge, Explore, About; About ends with GitHub and Crayon Raven) and © Biz-Automation Co., Ltd. The full privacy note (section 11.2) lives at `/privacy` (owner, 8 Nov 2026).
 
 ### 11.3 The `/places` page (owner, 1 Nov 2026)
 
