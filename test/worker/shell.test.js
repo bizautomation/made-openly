@@ -40,6 +40,14 @@ describe("the site header and footer", () => {
     for (const href of ["/#labels", "/#get", "/manage", "/#count", "/places", "/music", "/music/models", "/#faq", "/privacy", "/#contact", "https://github.com/bizautomation/made-openly", "https://crayonraven.com"]) expect(footer).toContain(`<a href="${href}">`);
   });
 
+  it("shows the Claude AI Directory badge in the footer, served from this site, linked to the launch page", async () => {
+    const html = await (await call("/")).text();
+    const logos = html.slice(html.indexOf('<div class="foot-logos">'), html.indexOf("</div>", html.indexOf('<div class="foot-logos">')));
+    expect(logos).toContain('<a class="cad" href="https://www.claudeai.directory/launches/made-openly" target="_blank" rel="noopener" title="Made Openly on Claude AI Directory"><img src="/claudeai-directory-badge.svg" width="126" height="31" alt="Made Openly - Listed on Claude AI Directory"');
+    // A copy of their badge, so no visitor's browser calls the directory.
+    expect(logos).not.toContain("claudeai.directory/badge");
+  });
+
   it("shows the Crayon Raven logo beside the site's own badge, linked to the band's page", async () => {
     for (const path of ["/", "/places", "/privacy", "/music/models", "/music/methods"]) {
       const html = await (await call(path)).text();
